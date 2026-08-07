@@ -13,12 +13,14 @@
 # limitations under the License.
 
 # Build the manager binary
-ARG GO_IMAGE=golang:1.26.5-alpine3.24@sha256:0178a641fbb4858c5f1b48e34bdaabe0350a330a1b1149aabd498d0699ff5fb2
-ARG RUNTIME_IMAGE=gcr.io/distroless/static-debian13:nonroot@sha256:f7f8f729987ad0fdf6b05eeeae94b26e6a0f613bdf46feea7fc40f7bd72953e6
+ARG GO_IMAGE=cgr.dev/chainguard/go:latest-dev
+ARG RUNTIME_IMAGE=cgr.dev/chainguard/static:latest
 
 FROM ${GO_IMAGE} AS builder
 ARG TARGETOS
 ARG TARGETARCH
+
+USER root
 
 WORKDIR /workspace
 RUN apk upgrade --no-cache

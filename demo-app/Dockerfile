@@ -12,14 +12,14 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-FROM eclipse-temurin:25.0.3_9-jre-alpine-3.23@sha256:28db6fdf60e38945e43d840c0333aeaec66c15943070104f7586fd3c9d1665b0
+FROM cgr.dev/chainguard/jre:latest-dev
+USER root
 RUN apk upgrade --no-cache \
-    && addgroup -g 10001 appuser \
-    && adduser -D -u 10001 -G appuser appuser
+    && apk add --no-cache busybox
 VOLUME /tmp
 ARG JAR_FILE=target/*.jar
-COPY --chown=10001:10001 ${JAR_FILE} app.jar
-USER 10001:10001
+COPY --chown=65532:65532 ${JAR_FILE} app.jar
+USER 65532:65532
 HEALTHCHECK --interval=30s --timeout=3s --start-period=20s --retries=3 \
   CMD wget -q -O- http://127.0.0.1:8080/actuator/health >/dev/null || exit 1
 ENTRYPOINT ["sh", "-c", "java ${JAVA_OPTS} -jar /app.jar ${0} ${@}"]
